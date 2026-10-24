@@ -31,4 +31,13 @@ jobs:
             echo "ATTI-dev 저장소 Secrets에 ATTI_PUSH_TOKEN이 없습니다."
             exit 1
           fi
-          git push "https://x-access-token:${TOKEN}@github.com/x90labs/ATTI.git" HEAD:main
+          # 워크플로 파일이 포함된 커밋은 workflow 권한 없는 토큰으로 푸시할 수 없다.
+          # 공개 저장소에는 사이트 파일만 스냅샷으로 올린다.
+          export GIT_AUTHOR_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git rm -f --ignore-unmatch .github/workflows/sync-atti.yml
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "ATTI-dev main 동기화 ($(git rev-parse --short HEAD))")
+          git push --force "https://x-access-token:${TOKEN}@github.com/x90labs/ATTI.git" "${commit}:refs/heads/main"
