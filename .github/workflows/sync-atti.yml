@@ -1,0 +1,34 @@
+name: Sync to ATTI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: sync-atti
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push main to ATTI
+        env:
+          TOKEN: ${{ secrets.ATTI_PUSH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "ATTI-dev 저장소 Secrets에 ATTI_PUSH_TOKEN이 없습니다."
+            exit 1
+          fi
+          git push "https://x-access-token:${TOKEN}@github.com/x90labs/ATTI.git" HEAD:main
