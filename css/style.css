@@ -517,15 +517,16 @@ input {
   object-position: left center;
 }
 
-.partner-card img[src*="lotte"] { height: 50px; }
-.partner-card img[src*="ibk"] { height: 40px; }
-.partner-card img[src*="mcst"] { height: 49px; }
-.partner-card img[src*="gwanak"] { height: 40px; }
-.partner-card img[src*="guro-foundation"] { height: 28px; }
-.partner-card img[src*="nowon"] { height: 40px; }
-.partner-card img[src*="guro.png"] { height: 44px; }
-.partner-card img[src*="bhc"] { height: 62px; }
-.partner-card img[src*="toka"] { height: 34px; }
+.partner-card img[src*="ibk.png"] { height: 45px; }
+.partner-card img[src*="seoul-agro"] { height: 53px; }
+.partner-card img[src*="nowon.svg"] { height: 60px; }
+.partner-card img[src*="nowon-foundation.png"] { height: 42px; }
+.partner-card img[src*="guro.png"] { height: 48px; }
+.partner-card img[src*="guro-foundation.png"] { height: 29px; }
+.partner-card img[src*="gangnam.png"] { height: 55px; }
+.partner-card img[src*="bhc.svg"] { height: 55px; }
+.partner-card img[src*="misullo.png"] { height: 55px; }
+
 
 .partner-card figcaption {
   align-self: end;
@@ -1015,15 +1016,15 @@ section[id] {
     max-height: 46px;
   }
 
-  .partner-card img[src*="lotte"] { height: 32px; }
-  .partner-card img[src*="ibk"] { height: 32px; }
-  .partner-card img[src*="mcst"] { height: 32px; }
-  .partner-card img[src*="gwanak"] { height: 32px; }
-  .partner-card img[src*="guro-foundation"] { height: 24px; }
-  .partner-card img[src*="nowon"] { height: 32px; }
-  .partner-card img[src*="guro.png"] { height: 32px; }
-  .partner-card img[src*="bhc"] { height: 43px; }
-  .partner-card img[src*="toka"] { height: 28px; }
+  .partner-card img[src*="ibk.png"] { height: 32px; }
+  .partner-card img[src*="seoul-agro"] { height: 40px; }
+  .partner-card img[src*="nowon.svg"] { height: 45px; }
+  .partner-card img[src*="nowon-foundation.png"] { height: 33px; }
+  .partner-card img[src*="guro.png"] { height: 35px; }
+  .partner-card img[src*="guro-foundation.png"] { height: 22px; }
+  .partner-card img[src*="gangnam.png"] { height: 42px; }
+  .partner-card img[src*="bhc.svg"] { height: 43px; }
+  .partner-card img[src*="misullo.png"] { height: 42px; }
 
   .map {
     display: none;
