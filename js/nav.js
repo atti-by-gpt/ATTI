@@ -9,6 +9,8 @@ const closeNav = () => {
 };
 
 if (toggle && nav) {
+  document.documentElement.classList.add("nav-ready");
+
   toggle.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -17,6 +19,17 @@ if (toggle && nav) {
 
   nav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeNav);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      closeNav();
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) closeNav();
   });
 
   window.matchMedia("(max-width: 860px)").addEventListener("change", (event) => {
@@ -28,7 +41,7 @@ const sectionLinks = nav
   ? [...nav.querySelectorAll("a[href^='#']")]
   : [];
 
-if (sectionLinks.length) {
+if (sectionLinks.length && "IntersectionObserver" in window) {
   const sections = sectionLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
