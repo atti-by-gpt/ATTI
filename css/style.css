@@ -110,13 +110,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-dust::before { content: ""; position: absolute; width: clamp(300px, 46vw, 620px); aspect-ratio: 1; background: var(--dust-image) center / contain no-repeat; opacity: 0.16; }
 #top { --dust-image: url("../assets/atmosphere/dust-orange.svg"); }
 #top .section-dust::before { left: -140px; top: -180px; transform: rotate(-15deg); }
-#about { --dust-image: url("../assets/atmosphere/dust-burgundy.svg?v=20261118-2"); }
+#about { --dust-image: url("../assets/atmosphere/dust-burgundy.svg?v=20261118-17"); }
 #about .section-dust::before { right: -72px; top: 20px; transform: rotate(6deg); opacity: 0.12; }
-#history { --dust-image: url("../assets/atmosphere/dust-gold.svg?v=20261118-5"); }
+#history { --dust-image: url("../assets/atmosphere/dust-gold.svg?v=20261118-17"); }
 #history .section-dust::before { left: -56px; bottom: -24px; transform: rotate(-4deg); opacity: 0.22; }
-#partners { --dust-image: url("../assets/atmosphere/dust-green.svg?v=20261118-6"); }
+#partners { --dust-image: url("../assets/atmosphere/dust-green.svg?v=20261118-17"); }
 #partners .section-dust::before { right: -40px; top: -80px; opacity: 0.13; }
-#visit { --dust-image: url("../assets/atmosphere/dust-teal.svg?v=20261118-7"); }
+#visit { --dust-image: url("../assets/atmosphere/dust-teal.svg?v=20261118-17"); }
 #visit .section-dust::before { right: 24px; top: 32px; width: min(460px, calc(100% - 48px)); aspect-ratio: 1; background-size: contain; opacity: 0.13; }
 
 /* Section system */
